@@ -1,0 +1,24 @@
+" Open NERDTree default
+autocmd vimenter * NERDTree
+" Keep NERDTree as single Buffer if non given
+autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif
+
+" golsp format imports
+autocmd BufWritePre *.go lua require'lsp-conf/go'.imports(1000)
+
+" Format all On save
+autocmd BufWritePre * lua vim.lsp.buf.formatting_sync(nil, 1000)
+
+" Config *.yml spacing
+autocmd FileType yaml,yml,json,html,proto setlocal ts=2 sts=2 sw=2 expandtab
+
+autocmd BufRead, BufNewFile *.jsx set filetype=javascript
+autocmd BufRead,BufNewFile *.html.twig,*.pthml setfiletype html
+autocmd BufRead,BufNewFile *.tpl.html setfiletype php
+
+autocmd BufHidden *.go :TagbarClose
+autocmd FileType,BufEnter,WinEnter *.go :TagbarOpen
+
+" Close Terminal and remap fzf buffer close
+autocmd TermOpen * :tnoremap <Esc> <C-\><C-n>
+autocmd FileType fzf tunmap <Esc>
