@@ -20,7 +20,11 @@ golsp.init = function(on_attach)
 end
 
 golsp.imports = function(timeoutms)
-    local context = { source = { organizeImports = true } }
+    local context = { 
+        source = { 
+            organizeImports = true,
+        } 
+    }
     vim.validate { context = { context, "t", true } }
 
     local params = vim.lsp.util.make_range_params()

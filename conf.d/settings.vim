@@ -59,7 +59,7 @@ let g:mkdp_page_title = '${name}'
 let g:indentLine_enabled=2
 
 " lsp completion settings
-let g:completion_matching_strategy_list = ['fuzzy']
+let g:completion_matching_strategy_list = ['substring']
 let g:completion_enable_snippet = 'UltiSnips'
 let g:completion_enable_auto_paren = 1
 

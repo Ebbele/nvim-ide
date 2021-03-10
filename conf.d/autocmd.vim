@@ -7,7 +7,7 @@ autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isT
 autocmd BufWritePre *.go lua require'lsp-conf/go'.imports(1000)
 
 " Format all On save
-autocmd BufWritePre * lua vim.lsp.buf.formatting_sync(nil, 1000)
+autocmd BufWritePre *.go,*.php lua vim.lsp.buf.formatting_sync(nil, 1000)
 
 " Config *.yml spacing
 autocmd FileType yaml,yml,json,html,proto setlocal ts=2 sts=2 sw=2 expandtab

@@ -1,7 +1,7 @@
 " Set leader to Space
 let mapleader=" "
 
-imap <silent> <c-space> <Plug>(completion_trigger)
+imap <silent> <C-space> <Plug>(completion_trigger)
 
 " NERDTree
 map <C-n> :NERDTreeToggle<CR>
@@ -11,7 +11,7 @@ map <C-n> :NERDTreeToggle<CR>
 nmap <leader>bl :Buffers<CR>
 
 " Toggle Line Indentation
-nnoremap <C-I> :IndentLinesToggle<CR>
+nnoremap <C-L> :IndentLinesToggle<CR>
 
 " Remap <CR> to <C-y> if pum visible
 inoremap <expr> <CR> pumvisible() ? "\<C-Y>" : "\<CR>"
