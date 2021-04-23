@@ -23,6 +23,8 @@ set undodir=~/.undo
 set undofile
 set updatetime=150
 
+" Fix Duplicate $ on php lsp omnicomplete
+set iskeyword +=$
 " Plugin related config
 " Airline
 let g:airline_theme="badwolf"
