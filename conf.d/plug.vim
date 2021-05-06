@@ -36,6 +36,8 @@ call plug#begin('~/.config/nvim/plug/')
   Plug 'iamcco/markdown-preview.nvim', {'do':'cd app & yarn install'}
   " Undo tree
   Plug 'simnalamburt/vim-mundo'
+  " Formatting
+  Plug 'sbdchd/neoformat'  
 call plug#end()
 
 " Automatically install missing plugins on startup
