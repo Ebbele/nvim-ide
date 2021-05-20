@@ -61,6 +61,7 @@ end
 local golang = require('lsp-conf/go').init(on_attach)
 local php = require('lsp-conf/php').init(on_attach)
 local html = require('lsp-conf/html').init(on_attach)
+local css = require('lsp-conf/css').init(on_attach)
 local ts = require('lsp-conf/ts').init(on_attach)
 local yml = require('lsp-conf/yml').init(on_attach)
 local yml = require('lsp-conf/ccls').init(on_attach)
