@@ -22,7 +22,7 @@ end
 golsp.imports = function(timeoutms)
     local context = { 
         source = { 
-            organizeImports = true,
+            organizeImports = true 
         } 
     }
     vim.validate { context = { context, "t", true } }

@@ -13,7 +13,6 @@ phplsp.init = function(on_attach)
                     maxSize=1000000
                 },
                 stubs={
-                    "grpc",  
                     "bcmath",
                     "bz2",
                     "calendar",
@@ -31,6 +30,7 @@ phplsp.init = function(on_attach)
                     "gd",
                     "gettext",
                     "gmp",
+                    "grpc",  
                     "hash",
                     "iconv",
                     "imap",
@@ -53,6 +53,7 @@ phplsp.init = function(on_attach)
                     "pgsql",
                     "Phar",
                     "posix",
+                    "/home/tobi/projects/protobuf-php/src",
                     "pspell",
                     "readline",
                     "Reflection",

@@ -4,7 +4,7 @@ autocmd vimenter * NERDTree
 autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif
 
 " Format all On save
-autocmd BufWritePre *.go,*.php,*.phtml,*.html lua vim.lsp.buf.formatting_sync(nil, 1000)
+autocmd BufWritePre *.go,*.php,*.phtml,*.html,*.js,*.ts lua vim.lsp.buf.formatting_sync(nil, 1000)
 
 " golsp format imports
 autocmd BufWritePre *.go lua require'lsp-conf/go'.imports(1000)
