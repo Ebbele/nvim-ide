@@ -13,51 +13,49 @@ ts.init = function(on_attach)
     lspconfig.tsserver.setup{
         on_attach=on_attach,
         capabilities = capabilities,
-        init_options = {usePlaceholders = true}
+        init_options = {usePlaceholders = true},
+        --filetypes = {"javascript", "javascriptreact", "typescript", "typescriptreact", "css"},
+        --init_options = {
+        --    filetypes = {
+        --        javascript = "eslint",
+        --        typescript = "eslint",
+        --        javascriptreact = "eslint",
+        --        typescriptreact = "eslint"
+        --    },
+        --    linters = {
+        --        eslint = {
+        --            sourceName = "eslint",
+        --            command = "./node_modules/.bin/eslint",
+        --            rootPatterns = {
+        --                ".eslitrc.js",
+        --                "package.json"
+        --            },
+        --            debounce = 100,
+        --            args = {
+        --                "--cache",
+        --                "--stdin",
+        --                "--stdin-filename",
+        --                "%filepath",
+        --                "--format",
+        --                "json"
+        --            },
+        --            parseJson = {
+        --                errorsRoot = "[0].messages",
+        --                line = "line",
+        --                column = "column",
+        --                endLine = "endLine",
+        --                endColumn = "endColumn",
+        --                message = "${message} [${ruleId}]",
+        --                security = "severity"
+        --            },
+        --            securities = {
+        --                [2] = "error",
+        --                [1] = "warning"
+        --            }
+        --        }
+        --    }
+        --}
     }
---    lspconfig.diagnosticls.setup {
---        filetypes = {"javascript", "javascriptreact", "typescript", "typescriptreact", "css"},
---        init_options = {
---            filetypes = {
---                javascript = "eslint",
---                typescript = "eslint",
---                javascriptreact = "eslint",
---                typescriptreact = "eslint"
---            },
---            linters = {
---                eslint = {
---                    sourceName = "eslint",
---                    command = "./node_modules/.bin/eslint",
---                    rootPatterns = {
---                        ".eslitrc.js",
---                        "package.json"
---                    },
---                    debounce = 100,
---                    args = {
---                        "--cache",
---                        "--stdin",
---                        "--stdin-filename",
---                        "%filepath",
---                        "--format",
---                        "json"
---                    },
---                    parseJson = {
---                        errorsRoot = "[0].messages",
---                        line = "line",
---                        column = "column",
---                        endLine = "endLine",
---                        endColumn = "endColumn",
---                        message = "${message} [${ruleId}]",
---                        security = "severity"
---                    },
---                    securities = {
---                        [2] = "error",
---                        [1] = "warning"
---                    }
---                }
---            }
---        }
---    }
 end
 
 require("formatter").setup(

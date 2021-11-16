@@ -7,7 +7,7 @@ autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isT
 autocmd BufWritePre *.go,*.php,*.phtml,*.html lua vim.lsp.buf.formatting_sync(nil, 1000)
 
 " Use prettier to format js
-autocmd BufWritePre *.js,*.ts,*.jsx Format
+autocmd BufWritePost *.js,*.ts,*.jsx FormatWrite
 
 " golsp format imports
 autocmd BufWritePre *.go lua require'lsp-conf/go'.imports(1000)
