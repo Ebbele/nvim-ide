@@ -38,6 +38,8 @@ call plug#begin('~/.config/nvim/plug/')
   Plug 'simnalamburt/vim-mundo'
   " Formatting
   Plug 'sbdchd/neoformat'  
+  " lua formatter
+  Plug 'mhartington/formatter.nvim'
 call plug#end()
 
 " Automatically install missing plugins on startup
