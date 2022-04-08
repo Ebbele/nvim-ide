@@ -8,7 +8,7 @@ golsp.init = function(on_attach)
         on_attach = on_attach,
         settings = {
             gopls = {
-                buildFlags = {"-tags=dev,prod"},
+                buildFlags = {"-tags=dev,stage,prod"},
                 analyses = {
                     unusedwrite = true,
                     unusedparams = true,

@@ -4,16 +4,17 @@ autocmd vimenter * NERDTree
 autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif
 
 " Format all On save
-autocmd BufWritePre *.go,*.php,*.phtml,*.html lua vim.lsp.buf.formatting_sync(nil, 1000)
+autocmd BufWritePre *.go,*.php,*.phtml,*.html,*.js,*.jsx,*.ts,*.tsx lua vim.lsp.buf.formatting_sync(nil, 1000)
 
 " Use prettier to format js
-autocmd BufWritePost *.js,*.ts,*.jsx FormatWrite
+" autocmd BufWritePost *.js,*.ts,*.jsx FormatWrite
 
 " golsp format imports
 autocmd BufWritePre *.go lua require'lsp-conf/go'.imports(1000)
 
-" Config *.yml spacing
-autocmd FileType yaml,yml,json,html,proto setlocal ts=2 sts=2 sw=2 expandtab
+" Config prettier spacing
+autocmd FileType yaml,yml,json,html,proto,javascript,typescript setlocal ts=2 sts=2 sw=2 expandtab
+autocmd FileType javascript,typescript setlocal ts=2 sts=2 sw=2
 
 autocmd BufRead, BufNewFile *.jsx set filetype=javascript
 autocmd BufRead,BufNewFile *.html.twig,*.pthml setfiletype html
@@ -25,3 +26,4 @@ autocmd FileType,BufEnter,WinEnter *.go :TagbarOpen
 " Close Terminal and remap fzf buffer close
 autocmd TermOpen * :tnoremap <Esc> <C-\><C-n>
 autocmd FileType fzf tunmap <Esc>
+
