@@ -9,6 +9,10 @@ call plug#begin('~/.config/nvim/plug/')
   Plug 'hrsh7th/cmp-cmdline'
   Plug 'hrsh7th/nvim-cmp'
 
+
+  " Format the Menu of LSP
+  Plug 'onsails/lspkind.nvim'
+
   Plug 'anott03/nvim-lspinstall'
   " Show sidebar
   Plug 'majutsushi/tagbar'

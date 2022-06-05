@@ -1,7 +1,31 @@
 local cmp = require'cmp'
 
 on_attach = function(client, bufnr)
+    local lspkind = require('lspkind')
     cmp.setup({
+        mapping = {
+            ['<C-b>'] = cmp.mapping.scroll_docs(-4),
+            ['<C-f>'] = cmp.mapping.scroll_docs(4),
+            ['<C-j>'] = cmp.mapping.select_next_item(),
+            ['<C-n>'] = cmp.mapping.select_next_item(),
+            ['<C-k>'] = cmp.mapping.select_prev_item(),
+            ['<C-p>'] = cmp.mapping.select_prev_item(),
+            ['<C-Space>'] = cmp.mapping.complete(),
+            ['<C-e>'] = cmp.mapping.abort(),
+            ['<CR>'] = cmp.mapping.confirm({ select = true }), -- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
+        },
+        formatting = {
+            format = lspkind.cmp_format({
+                mode = "symbol_text",
+                menu = ({
+                    buffer = " [Buffer]",
+                    nvim_lsp = " [LSP]",
+                    luasnip = " [LuaSnip]",
+                    nvim_lua = " [Lua]",
+                    latex_symbols = " [Latex]",
+                })
+            }),
+        },
         snippet = {
             -- REQUIRED - you must specify a snippet engine
             expand = function(args)
@@ -14,6 +38,7 @@ on_attach = function(client, bufnr)
         },
         sources = cmp.config.sources({
             { name = 'nvim_lsp' },
+            { name = 'treesitter' },
             { name = 'ultisnips' }, -- For ultisnips users.
         }, {
                 { name = 'buffer' },
