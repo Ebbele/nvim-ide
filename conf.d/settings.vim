@@ -60,15 +60,11 @@ let g:mkdp_page_title = '${name}'
 " Enabled indentline
 let g:indentLine_enabled=2
 
-" lsp completion settings
-let g:completion_matching_strategy_list = ['exact', 'substring', 'fuzzy', 'all']
-let g:completion_enable_snippet = 'UltiSnips'
-let g:completion_enable_auto_paren = 1
-
 " gitgutter
 let g:gitgutter_highlight_linenrs=1
 let g:gitgutter_grep = 'rg'
 
+let g:UltiSnipsSnippetDirectories = ["~/.config/nvim/ultisnip"]
 
 " Show soft and hard line limit
 let &colorcolumn="80,".join(range(120,999),",")

@@ -3,7 +3,12 @@
 call plug#begin('~/.config/nvim/plug/')
   " LSP Stuff
   Plug 'neovim/nvim-lspconfig'
-  Plug 'nvim-lua/completion-nvim'
+  Plug 'hrsh7th/cmp-nvim-lsp'
+  Plug 'hrsh7th/cmp-buffer'
+  Plug 'hrsh7th/cmp-path'
+  Plug 'hrsh7th/cmp-cmdline'
+  Plug 'hrsh7th/nvim-cmp'
+
   Plug 'anott03/nvim-lspinstall'
   " Show sidebar
   Plug 'majutsushi/tagbar'
@@ -11,7 +16,7 @@ call plug#begin('~/.config/nvim/plug/')
   Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
   " Snippet Support
   Plug 'SirVer/ultisnips'
-  Plug 'honza/vim-snippets'
+  Plug 'quangnguyen30192/cmp-nvim-ultisnips'
   " surroundings
   Plug 'tpope/vim-surround'
   " Git Stuff
