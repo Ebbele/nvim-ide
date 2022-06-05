@@ -9,7 +9,6 @@ call plug#begin('~/.config/nvim/plug/')
   Plug 'hrsh7th/cmp-cmdline'
   Plug 'hrsh7th/nvim-cmp'
 
-
   " Format the Menu of LSP
   Plug 'onsails/lspkind.nvim'
 
@@ -18,6 +17,8 @@ call plug#begin('~/.config/nvim/plug/')
   Plug 'majutsushi/tagbar'
   " Syntax Highlighting++
   Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+  " more generic functions for go
+  Plug 'ray-x/go.nvim'
   " Snippet Support
   Plug 'SirVer/ultisnips'
   Plug 'quangnguyen30192/cmp-nvim-ultisnips'

@@ -54,4 +54,7 @@ golsp.imports = function(timeoutms)
     end
 end
 
+-- https://github.com/ray-x/go.nvim
+require('go').setup()
+
 return golsp
