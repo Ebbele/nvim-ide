@@ -6,7 +6,6 @@ golsp.init = function(on_attach)
     lspconfig.gopls.setup {
         cmd = {"gopls", "serve"},
         on_attach = on_attach,
-        capabilities = capabilites,
         settings = {
             gopls = {
                 buildFlags = {"-tags=dev,stage,prod"},
