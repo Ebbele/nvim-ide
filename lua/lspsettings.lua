@@ -1,7 +1,4 @@
 local cmp = require'cmp'
-require('nvim-autopairs').setup({
-    enable_moveright = false
-})
 local cmp_autopairs = require('nvim-autopairs.completion.cmp')
 
 on_attach = function(client, bufnr)
