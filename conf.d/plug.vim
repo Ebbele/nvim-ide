@@ -41,7 +41,7 @@ call plug#begin('~/.config/nvim/plug/')
   " Echo Doc displays signature in cmd buf
   Plug 'Shougo/echodoc.vim'
   " Auto Close parenthesis etc..
-  Plug 'jiangmiao/auto-pairs'
+  Plug 'windwp/nvim-autopairs'
   " Markdown editing
   Plug 'iamcco/markdown-preview.nvim', {'do':'cd app & yarn install'}
   " Undo tree
