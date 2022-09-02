@@ -1,5 +1,9 @@
 local cmp = require'cmp'
 local cmp_autopairs = require('nvim-autopairs.completion.cmp')
+local autopair = require('nvim-autopairs').setup{
+    enable_moveright  = false
+}
+
 
 on_attach = function(client, bufnr)
     local lspkind = require('lspkind')
@@ -47,7 +51,7 @@ on_attach = function(client, bufnr)
     })
 
     -- enable autopairs
-    cmp.event:on( 'confirm_done', cmp_autopairs.on_confirm_done({  map_char = { tex = '' } }))
+ --    cmp.event:on( 'confirm_done', cmp_autopairs.on_confirm_done({  map_char = { tex = '' } }))
     -- Setup lspconfig.
     local capabilities = require('cmp_nvim_lsp').update_capabilities(vim.lsp.protocol.make_client_capabilities())
 
@@ -111,5 +115,6 @@ local php = require('lsp-conf/php').init(on_attach)
 local html = require('lsp-conf/html').init(on_attach)
 local css = require('lsp-conf/css').init(on_attach)
 local ts = require('lsp-conf/ts').init(on_attach)
+local ansible = require('lsp-conf/ansible').init(on_attach)
 local yml = require('lsp-conf/yml').init(on_attach)
-local yml = require('lsp-conf/ccls').init(on_attach)
+local ccls = require('lsp-conf/ccls').init(on_attach)

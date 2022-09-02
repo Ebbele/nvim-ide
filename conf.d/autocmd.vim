@@ -4,7 +4,7 @@ autocmd vimenter * NERDTree
 autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif
 
 " Format all On save
-autocmd BufWritePre *.go,*.php,*.phtml,*.html,*.js,*.jsx,*.ts,*.tsx lua vim.lsp.buf.formatting_sync(nil, 1000)
+autocmd BufWritePre *.go,*.php,*.phtml,*.html,*.js,*.jsx,*.ts,*.tsx lua vim.lsp.buf.format(nil, 1000)
 
 " Use prettier to format js
 " autocmd BufWritePost *.js,*.ts,*.jsx FormatWrite
@@ -16,9 +16,11 @@ autocmd BufWritePre *.go lua require'lsp-conf/go'.imports(1000)
 autocmd FileType yaml,yml,json,html,proto,javascript,typescript setlocal ts=2 sts=2 sw=2 expandtab
 autocmd FileType javascript,typescript setlocal ts=2 sts=2 sw=2
 
-autocmd BufRead, BufNewFile *.jsx set filetype=javascript
+autocmd BufRead,BufNewFile *.jsx set filetype=javascript
 autocmd BufRead,BufNewFile *.html.twig,*.pthml setfiletype html
 autocmd BufRead,BufNewFile *.tpl.html setfiletype php
+
+autocmd BufAdd,BufRead,BufNewFile */roles/*/tasks/*.yaml,*/roles/*/tasks/*.yml set filetype=yaml.ansible
 
 autocmd BufHidden *.go :TagbarClose
 autocmd FileType,BufEnter,WinEnter *.go :TagbarOpen

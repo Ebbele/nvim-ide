@@ -50,6 +50,8 @@ call plug#begin('~/.config/nvim/plug/')
   Plug 'sbdchd/neoformat'  
   " lua formatter
   Plug 'mhartington/formatter.nvim'
+  " use the default .editorconfig files
+  Plug 'editorconfig/editorconfig-vim'
 call plug#end()
 
 " Automatically install missing plugins on startup
