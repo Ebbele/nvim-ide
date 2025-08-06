@@ -2,18 +2,22 @@ local lspconfig = require "lspconfig"
 
 golsp = {}
 
-golsp.init = function(on_attach) 
+golsp.init = function(on_attach, caps) 
     lspconfig.gopls.setup {
-        cmd = {"gopls", "serve"},
+        capabilities = caps,
+        cmd = {"gopls", "-remote=auto", "-logfile=/tmp/gopls.log", "-debug=:0"},
         on_attach = on_attach,
         settings = {
             gopls = {
-                buildFlags = {"-tags=dev,stage,prod"},
+                -- debounce_text_changes = 500,
+                -- experimentalWatchedFileDelay = '200ms',
+                diagnosticsDelay = '1000ms',
+                buildFlags = {"-tags=dev,stage,prod,test,!dev"},
                 analyses = {
                     unusedwrite = true,
                     unusedparams = true,
                 },
-                staticcheck = true,
+                staticcheck = false,
             },
         },
     }

@@ -53,7 +53,6 @@ phplsp.init = function(on_attach)
                     "pgsql",
                     "Phar",
                     "posix",
-                    "/home/tobi/projects/protobuf-php/src",
                     "pspell",
                     "readline",
                     "Reflection",

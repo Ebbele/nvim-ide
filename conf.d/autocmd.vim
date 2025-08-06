@@ -4,13 +4,14 @@ autocmd vimenter * NERDTree
 autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif
 
 " Format all On save
-autocmd BufWritePre *.go,*.php,*.phtml,*.html,*.js,*.jsx,*.ts,*.tsx lua vim.lsp.buf.format(nil, 1000)
+autocmd BufWritePre *.sql,*.go,*.php,*.phtml,*.html,*.js,*.jsx,*.ts,*.tsx lua vim.lsp.buf.format(nil, 10000)
 
 " Use prettier to format js
 " autocmd BufWritePost *.js,*.ts,*.jsx FormatWrite
 
 " golsp format imports
-autocmd BufWritePre *.go lua require'lsp-conf/go'.imports(1000)
+"autocmd BufWritePre *.go lua require'lsp-conf/go'.imports(1000)
+autocmd BufWritePre *.go :GoImports
 
 " Config prettier spacing
 autocmd FileType yaml,yml,json,html,proto,javascript,typescript setlocal ts=2 sts=2 sw=2 expandtab
@@ -29,3 +30,9 @@ autocmd FileType,BufEnter,WinEnter *.go :TagbarOpen
 autocmd TermOpen * :tnoremap <Esc> <C-\><C-n>
 autocmd FileType fzf tunmap <Esc>
 
+autocmd BufEnter * :ab fucka 🖕
+autocmd BufEnter * :ab metal 🤘
+autocmd BufEnter * :ab idunno 🤷
+autocmd BufEnter * :ab shit 💩
+autocmd BufEnter * :ab bye 👋
+autocmd BufEnter * :ab hammertime <ESC>:read ~/.config/nvim/abbrevations/hammertime<CR>i

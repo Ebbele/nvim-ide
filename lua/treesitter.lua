@@ -1,6 +1,6 @@
 -- Enable Treesitter
 require'nvim-treesitter.configs'.setup {
-    ensure_installed = {"go","html","php"}, 
+    ensure_installed = {"go","html","php","json", "css"}, 
     indent = {
         enable = true,
     },

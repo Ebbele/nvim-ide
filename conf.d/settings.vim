@@ -48,13 +48,15 @@ let g:move_auto_indent=0
 
 " Enable Echodoc default
 " Show as Floating Window
-let g:echodoc#enable_at_startup = 1
-let g:echodoc#type = 'virtual'
+"let g:echodoc#enable_at_startup = 1
+"let g:echodoc#type = 'floating'
+
+let g:ruby_host_prog = ""
 
 " Markdown Preview Settings
 let g:mkdp_auto_start = 1
 let g:mkdp_auto_close = 1
-let g:mkdp_browser="chromium"
+let g:mkdp_browser="google-chrome-stable"
 let g:mkdp_page_title = '${name}'
 
 " Enabled indentline

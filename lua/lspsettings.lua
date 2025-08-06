@@ -31,10 +31,48 @@ on_attach = function(client, bufnr)
                 })
             }),
         },
+
+        -- 
+        ['<CR>'] = cmp.mapping(function(fallback)
+            if cmp.visible() then
+                if luasnip.expandable() then
+                    luasnip.expand()
+                else
+                    cmp.confirm({
+                        select = true,
+                    })
+                end
+            else
+                fallback()
+            end
+        end),
+
+        ["<Tab>"] = cmp.mapping(function(fallback)
+            if cmp.visible() then
+                cmp.select_next_item()
+            elseif luasnip.locally_jumpable(1) then
+                luasnip.jump(1)
+            else
+                fallback()
+            end
+        end, { "i", "s" }),
+
+        ["<S-Tab>"] = cmp.mapping(function(fallback)
+            if cmp.visible() then
+                cmp.select_prev_item()
+            elseif luasnip.locally_jumpable(-1) then
+                luasnip.jump(-1)
+            else
+                fallback()
+            end
+        end, { "i", "s" }),
+
+        -- 
         snippet = {
             -- REQUIRED - you must specify a snippet engine
             expand = function(args)
-                vim.fn["UltiSnips#Anon"](args.body) -- For `ultisnips` users.
+                -- For `ultisnips` users.
+                vim.fn["UltiSnips#Anon"](args.body) 
             end,
         },
         window = {
@@ -42,18 +80,19 @@ on_attach = function(client, bufnr)
             documentation = cmp.config.window.bordered(),
         },
         sources = cmp.config.sources({
-            { name = 'nvim_lsp' },
-            { name = 'treesitter' },
             { name = 'ultisnips' }, -- For ultisnips users.
+            { name = 'nvim_lsp' },
+            { name = 'treesitter' }
         }, {
                 { name = 'buffer' },
             })
     })
 
     -- enable autopairs
- --    cmp.event:on( 'confirm_done', cmp_autopairs.on_confirm_done({  map_char = { tex = '' } }))
+    -- cmp.event:on( 'confirm_done', cmp_autopairs.on_confirm_done({  map_char = { tex = '' } }))
     -- Setup lspconfig.
-    local capabilities = require('cmp_nvim_lsp').update_capabilities(vim.lsp.protocol.make_client_capabilities())
+    -- local capabilities = require('cmp_nvim_lsp').update_capabilities(vim.lsp.protocol.make_client_capabilities())
+    local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
     local function buf_set_keymap(...) vim.api.nvim_buf_set_keymap(bufnr, ...) end
     local function buf_set_option(...) vim.api.nvim_buf_set_option(bufnr, ...) end
@@ -88,17 +127,17 @@ on_attach = function(client, bufnr)
     end
 
     -- Set autocommands conditional on server_capabilities
-    -- Highlights 
-    vim.api.nvim_exec([[
-        hi LspReferenceRead cterm=bold ctermbg=red guibg=LightYellow
-        hi LspReferenceText cterm=bold ctermbg=red guibg=LightYellow
-        hi LspReferenceWrite cterm=bold ctermbg=red guibg=LightYellow
-        augroup lsp_document_highlight
-        autocmd! * <buffer>
-        autocmd CursorHold <buffer> lua vim.lsp.buf.document_highlight()
-        autocmd CursorMoved <buffer> lua vim.lsp.buf.clear_references()
-        augroup END
-        ]], false)
+    -- Highlights identifier under cursor
+    --  vim.api.nvim_exec([[
+    --      hi LspReferenceRead cterm=bold ctermbg=red guibg=LightYellow
+    --      hi LspReferenceText cterm=bold ctermbg=red guibg=LightYellow
+    --      hi LspReferenceWrite cterm=bold ctermbg=red guibg=LightYellow
+    --      augroup lsp_document_highlight
+    --      autocmd! * <buffer>
+    --      autocmd CursorHold <buffer> lua vim.lsp.buf.document_highlight()
+    --      autocmd CursorMoved <buffer> lua vim.lsp.buf.clear_references()
+    --      augroup END
+    --      ]], false)
 
     -- Diagnostic Settings
     vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(
@@ -109,12 +148,18 @@ on_attach = function(client, bufnr)
 
 end
 
+-- enable Signature as you type
+local signaturehint = require'lsp_signature'
+signaturehint.setup({
+    floating_window = true
+})
+
 -- Load LSP Server
-local golang = require('lsp-conf/go').init(on_attach)
+local golang = require('lsp-conf/go').init(on_attach, caps)
 local php = require('lsp-conf/php').init(on_attach)
 local html = require('lsp-conf/html').init(on_attach)
-local css = require('lsp-conf/css').init(on_attach)
 local ts = require('lsp-conf/ts').init(on_attach)
 local ansible = require('lsp-conf/ansible').init(on_attach)
 local yml = require('lsp-conf/yml').init(on_attach)
 local ccls = require('lsp-conf/ccls').init(on_attach)
+local css = require('lsp-conf/css').init(on_attach)

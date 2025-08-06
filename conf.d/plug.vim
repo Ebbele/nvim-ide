@@ -20,6 +20,7 @@ call plug#begin('~/.config/nvim/plug/')
   " more generic functions for go
   Plug 'ray-x/go.nvim'
   " Snippet Support
+  " not working with python3.12 invalid escape Sequences
   Plug 'SirVer/ultisnips'
   Plug 'quangnguyen30192/cmp-nvim-ultisnips'
   " surroundings
@@ -39,7 +40,10 @@ call plug#begin('~/.config/nvim/plug/')
   " Display Line indents
   Plug 'Yggdroot/indentline'
   " Echo Doc displays signature in cmd buf
-  Plug 'Shougo/echodoc.vim'
+  " Plug 'Shougo/echodoc.vim'
+  " Echo Doc Replacement for LSP
+  Plug 'ray-x/lsp_signature.nvim'
+  Plug 'ray-x/guihua.lua', {'do': 'cd lua/fzy && make' }
   " Auto Close parenthesis etc..
   Plug 'windwp/nvim-autopairs'
   " Markdown editing
@@ -52,6 +56,11 @@ call plug#begin('~/.config/nvim/plug/')
   Plug 'mhartington/formatter.nvim'
   " use the default .editorconfig files
   Plug 'editorconfig/editorconfig-vim'
+  " port of zenburn to lua
+  "Plug 'phha/zenburn.nvim'
+  " High Contrast of phha/zenburn.nvim
+  Plug 'asdil12/zenburn.nvim'
+  Plug 'HallerPatrick/nvim_todo.vim'
 call plug#end()
 
 " Automatically install missing plugins on startup
