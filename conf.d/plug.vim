@@ -14,7 +14,7 @@ call plug#begin('~/.config/nvim/plug/')
 
   Plug 'anott03/nvim-lspinstall'
   " Show sidebar
-  Plug 'majutsushi/tagbar'
+  Plug 'preservim/tagbar'
   " Syntax Highlighting++
   Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
   " more generic functions for go

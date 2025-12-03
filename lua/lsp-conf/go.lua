@@ -5,13 +5,14 @@ golsp = {}
 golsp.init = function(on_attach, caps) 
     lspconfig.gopls.setup {
         capabilities = caps,
-        cmd = {"gopls", "-remote=auto", "-logfile=/tmp/gopls.log", "-debug=:0"},
+        -- cmd = {"gopls", "-remote=auto", "-logfile=/tmp/gopls.log", "-rpc.trace", "-debug=:0"},
+        cmd = {"gopls", "-remote=auto", "-logfile=/tmp/gopls.log"},
         on_attach = on_attach,
         settings = {
             gopls = {
                 -- debounce_text_changes = 500,
                 -- experimentalWatchedFileDelay = '200ms',
-                diagnosticsDelay = '1000ms',
+                diagnosticsDelay = '640ms',
                 buildFlags = {"-tags=dev,stage,prod,test,!dev"},
                 analyses = {
                     unusedwrite = true,
